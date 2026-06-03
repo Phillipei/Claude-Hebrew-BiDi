@@ -1,0 +1,84 @@
+/*
+ * Claude Hebrew BiDi Fix
+ * ----------------------
+ * Forces paragraph-level direction detection ("first strong character" rule)
+ * across user messages, assistant responses, and the composer.
+ *
+ * Core trick: `unicode-bidi: plaintext` on block-level text containers tells
+ * the browser to ignore inherited direction and resolve direction per
+ * paragraph based on the first strong directional character. This is what
+ * claude.ai *should* be doing by default but isn't.
+ *
+ * Code blocks (<pre>) and inline code (<code>) stay strictly LTR.
+ */
+
+/* ---------- Assistant responses ---------- */
+.font-claude-response p,
+.font-claude-response li,
+.font-claude-response blockquote,
+.font-claude-response h1,
+.font-claude-response h2,
+.font-claude-response h3,
+.font-claude-response h4,
+.font-claude-response h5,
+.font-claude-response h6,
+.font-claude-response ul,
+.font-claude-response ol,
+.font-claude-response td,
+.font-claude-response th {
+    unicode-bidi: plaintext !important;
+    text-align: start !important;
+}
+
+/* ---------- User messages ---------- */
+.font-user-message p,
+.font-user-message li,
+.font-user-message blockquote,
+.font-user-message ul,
+.font-user-message ol,
+[data-testid="user-message"] p,
+[data-testid="user-message"] li,
+[data-testid="user-message"] blockquote {
+    unicode-bidi: plaintext !important;
+    text-align: start !important;
+}
+
+/* ---------- Composer (input area) ---------- */
+div[contenteditable="true"],
+div[contenteditable="true"] p,
+div[contenteditable="true"] div {
+    unicode-bidi: plaintext !important;
+    text-align: start !important;
+}
+
+/* ---------- Inline code: isolate from neighbors, stay LTR ---------- */
+.font-claude-response code:not(pre code),
+.font-user-message code:not(pre code),
+[data-testid="user-message"] code:not(pre code) {
+    unicode-bidi: isolate !important;
+    direction: ltr !important;
+}
+
+/* ---------- Code blocks: hard LTR, never touched ---------- */
+pre,
+pre *,
+pre code,
+pre code * {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: isolate !important;
+}
+
+/* ---------- Tables: per-cell direction ---------- */
+.font-claude-response table {
+    unicode-bidi: plaintext !important;
+}
+
+/* ---------- <bdi> wrappers injected by content.js ----------
+ * The JS layer wraps Latin segments inside Hebrew paragraphs in <bdi dir="ltr">.
+ * Browsers default <bdi> to `unicode-bidi: isolate` which is exactly what we
+ * want. We make this explicit + ensure no visual side-effects.
+ */
+bdi {
+    unicode-bidi: isolate !important;
+}
