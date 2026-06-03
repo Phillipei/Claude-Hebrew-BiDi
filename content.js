@@ -43,6 +43,32 @@
     ]);
 
     const processed = new WeakSet();
+    const fixedBlocks = new WeakSet();
+
+    // Block-level tags whose direction we set to RTL when they contain Hebrew.
+    const BLOCK_TAGS = new Set([
+        'P', 'LI', 'BLOCKQUOTE', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6',
+        'TD', 'TH', 'DIV'
+    ]);
+
+    // Walk up to the nearest block container and, if it contains Hebrew,
+    // force it to RTL via inline style. Inline style beats the stylesheet's
+    // `unicode-bidi: plaintext`, so a Hebrew paragraph that happens to START
+    // with a Latin word still lays out right-to-left.
+    function fixBlockDirection(node) {
+        let el = node.parentElement;
+        while (el && !BLOCK_TAGS.has(el.tagName)) {
+            el = el.parentElement;
+        }
+        if (!el || fixedBlocks.has(el)) return;
+        if (shouldSkip(el)) return;
+        if (HAS_HEBREW.test(el.textContent || '')) {
+            el.style.direction = 'rtl';
+            el.style.unicodeBidi = 'isolate';
+            el.style.textAlign = 'start';
+            fixedBlocks.add(el);
+        }
+    }
 
     let lastActivity = 0;
     let running = false;
@@ -72,8 +98,13 @@
 
         const text = node.nodeValue;
         if (!text || text.length < 2) return;
-        if (!HAS_HEBREW.test(text)) return;
-        if (!HAS_LATIN.test(text)) return;
+        if (!HAS_HEBREW.test(text)) return;  // pure Latin / neutral: leave
+
+        // Force the containing block to RTL (handles paragraphs that start
+        // with a Latin word but are Hebrew overall).
+        fixBlockDirection(node);
+
+        if (!HAS_LATIN.test(text)) return;   // pure Hebrew: no segments to wrap
 
         const frag = document.createDocumentFragment();
         let lastIndex = 0;

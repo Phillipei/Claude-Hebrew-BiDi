@@ -57,9 +57,11 @@
 
 ### מה לא נתמך עדיין
 
-- אתרים אחרים (ChatGPT, Gemini) — מתוכנן ל-v0.2 אם תהיה דרישה.
+- אתרים אחרים (ChatGPT, Gemini) — מתוכנן לגרסה עתידית אם תהיה דרישה.
+- אפליקציית הדסקטופ של קלוד (Electron) — מתוכנן לגרסה עתידית.
 - הגדרות / כיבוי לפי דומיין.
 - שורות עם תווי BiDi מוטמעים (LRM/RLM) שהמודל מחזיר בעצמו — זו בעיית תוכן, לא תצוגה.
+- סימנים ניטרליים כמו חיצים (`→`) בתוך טקסט מעורב עלולים להופיע בכיוון הפוך — מקרה קצה ידוע של אלגוריתם ה-BiDi.
 
 ### תרומה
 
@@ -114,9 +116,11 @@ After: reads correctly.
 
 ### Not supported yet
 
-- Other LLM sites (ChatGPT, Gemini) — planned for v0.2 if there's demand.
+- Other LLM sites (ChatGPT, Gemini) — planned for a future version if there's demand.
+- Claude desktop app (Electron) — planned for a future version.
 - Per-domain toggle or settings UI.
 - Lines with embedded BiDi control characters returned by the model — that's a content issue, not a display issue.
+- Neutral characters such as arrows (`→`) inside mixed text may appear reversed — a known BiDi-algorithm edge case.
 
 ### Contributing
 

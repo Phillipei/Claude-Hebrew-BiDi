@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Claude Hebrew BiDi Fix",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Fixes mixed Hebrew-English text rendering on claude.ai. Makes BiDi paragraphs follow first strong character and isolates Latin segments inside Hebrew text. תיקון תצוגת עברית בקלוד.",
   "author": "Eyal Koren",
   "homepage_url": "https://github.com/Phillipei/claude-hebrew-bidi",
