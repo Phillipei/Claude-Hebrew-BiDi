@@ -5,6 +5,15 @@
 
 ---
 
+## לפני / אחרי — Before / After
+
+| לפני (Before) | אחרי (After) |
+|:---:|:---:|
+| ![Before — broken mixed text](docs/screenshots/before.png) | ![After — fixed mixed text](docs/screenshots/after.png) |
+| מונחים אנגליים קופצים למקום הלא נכון, נתיבים וסוגריים מתבלגנים | טקסט מעורב נקרא נכון, נתיבים ומונחים במקום ההגיוני |
+
+---
+
 ## עברית 🇮🇱
 
 ### הבעיה
